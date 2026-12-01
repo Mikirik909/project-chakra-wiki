@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Project Chakra wiki: how to get every bloodline, legacy, eye and form, where to level, bosses, PvP and codes.">
+<meta property="og:title" content="Project Chakra Wiki">
+<meta property="og:description" content="Every bloodline, legacy, eye and form, levels, bosses, PvP and codes for the Roblox game Project Chakra.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mikirik909.github.io/project-chakra-wiki/img/share.png">
+<title>Project Chakra Wiki</title>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Permanent+Marker&display=swap">
+<style>
+:root {
+  /* Ink and paper, like the game's own scroll menus. Dark-first; parchment light theme. */
+  --bg: #15100c; --panel: #2b2119; --panel-2: #3a2c21; --line: #4a3a2c;
+  --fg: #f3e7cd; --muted: #bba98a; --accent: #c8372d; --accent-fg: #ffffff; --gold: #c9973f;
+  --chip-common-bg: #16161a; --chip-common-fg: #aaaab0;
+  --display: "Permanent Marker", "Comic Sans MS", cursive;
+  --body: "Montserrat", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --bg: #f1e6cf; --panel: #fbf4e3; --panel-2: #efe2c6; --line: #d6c3a0;
+  --fg: #2a1f16; --muted: #6e5b43; --accent: #b02c23; --accent-fg: #ffffff; --gold: #8a6420;
+  --chip-common-bg: #16161a; --chip-common-fg: #d8d8dc; color-scheme: light } }
+:root[data-theme="light"] {
+  --bg: #f1e6cf; --panel: #fbf4e3; --panel-2: #efe2c6; --line: #d6c3a0;
+  --fg: #2a1f16; --muted: #6e5b43; --accent: #b02c23; --accent-fg: #ffffff; --gold: #8a6420;
+  --chip-common-bg: #16161a; --chip-common-fg: #d8d8dc; color-scheme: light }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); }
+a { color: var(--gold) }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px }
+header.top { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; padding-block: 8px 20px; border-bottom: 2px solid var(--line) }
+header.top img { width: 240px; height: auto; background: #1d1714; border-radius: 14px; padding: 10px 14px; box-sizing: content-box }
+header.top h1 { font: 2.4rem/1.05 var(--display); margin: 0; text-wrap: balance }
+header.top p { margin: 6px 0 0; color: var(--muted); max-width: 60ch }
+.layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 36px; margin-top: 24px }
+nav.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); align-self: start; display: grid; gap: 2px }
+nav.toc a { color: var(--fg); text-decoration: none; padding: 6px 10px; border-left: 3px solid transparent; font-weight: 600; font-size: .9rem }
+nav.toc a:hover, nav.toc a:focus-visible { border-left-color: var(--accent); background: var(--panel); outline: none }
+main { min-width: 0; display: grid; gap: 48px }
+section { scroll-margin-top: 16px; min-width: 0 }
+h2 { font: 1.9rem/1.1 var(--display); margin: 0 0 4px; color: var(--accent) }
+h2 + .lead { color: var(--muted); margin: 0 0 18px; max-width: 70ch }
+h3 { font-size: 1.05rem; margin: 22px 0 8px; letter-spacing: .02em }
+h4 { margin: 18px 0 10px; display: flex; gap: 10px; align-items: center; font-size: .95rem }
+p, li { max-width: 72ch }
+.muted { color: var(--muted); font-weight: 500 }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap }
+.chip { display: inline-block; padding: 1px 9px; border-radius: 4px; font: 700 .72rem/1.6 var(--body); letter-spacing: .06em; text-transform: uppercase; border: 1px solid transparent }
+.r-common { background: var(--chip-common-bg); color: var(--chip-common-fg); border-color: #55555c }
+.r-rare { background: #468cff; color: #fff } .r-epic { background: #aa50ff; color: #fff }
+.r-mythic { background: #ff3c5a; color: #fff } .r-legendary { background: #ffbe28; color: #2a1f16 }
+.r-ultra { background: #ffffff; color: #15100c; border-color: #bbb }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 10px }
+.steps > li { counter-increment: s; position: relative; padding: 12px 14px 12px 52px; background: var(--panel); border-radius: 6px; max-width: none }
+.steps > li::before { content: counter(s); position: absolute; left: 12px; top: 10px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-fg); font: 1rem/28px var(--display); text-align: center }
+.callout { background: var(--panel-2); border-left: 4px solid var(--gold); padding: 12px 16px; border-radius: 0 6px 6px 0 }
+.shot { margin: 14px 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); max-width: 100% }
+.shot img { display: block; width: 100%; height: auto }
+.shot figcaption { padding: 6px 12px; font-size: .82rem; color: var(--muted); background: var(--panel) }
+.scroll { overflow-x: auto; max-width: 100% }
+table { border-collapse: collapse; width: 100%; font-size: .9rem }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted) }
+table.rates td { font-variant-numeric: tabular-nums }
+.tier h4 { margin-top: 22px }
+.leg-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px }
+.leg { background: var(--panel); border-radius: 8px; padding: 10px; display: grid; justify-items: center; gap: 4px; text-align: center; border-top: 3px solid var(--rc) }
+.leg img { width: 88px; height: 88px; border-radius: 6px; background: var(--panel-2) }
+.leg b { font-size: .92rem }
+.eye-tag { font-size: .68rem; color: var(--gold); line-height: 1.3 }
+.form-block { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; background: var(--panel); border-radius: 10px; padding: 18px; margin-bottom: 16px }
+.form-block h3 { margin-top: 0; font: 1.4rem/1.1 var(--display); color: var(--fg) }
+.form-block ol { margin: 0; padding-left: 20px; display: grid; gap: 6px }
+.eyes { display: flex; gap: 10px; flex-wrap: wrap; align-content: start; max-width: 300px }
+.eye { margin: 0; display: grid; justify-items: center; gap: 2px; width: 72px }
+.eye img { width: 56px; height: 56px; border-radius: 50%; background: #000 }
+.eye figcaption { font-size: .68rem; text-align: center; color: var(--muted); line-height: 1.2 }
+.form-pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin-top: 14px }
+.formpic { margin: 0; background: #000; border-radius: 6px; overflow: hidden }
+.formpic img { display: block; width: 100%; aspect-ratio: 26 / 33; object-fit: cover; max-width: 100% }
+.formpic figcaption { font-size: .72rem; padding: 4px 6px; color: #f3e7cd; background: #2b2119 }
+.boss-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px }
+.boss { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; align-items: center; background: var(--panel); border-radius: 6px; padding: 6px 10px 6px 6px; max-width: none }
+.boss img { border-radius: 4px; background: var(--panel-2) }
+.boss span:nth-child(2) { font-weight: 600; font-size: .88rem }
+.search { display: flex; gap: 8px; align-items: center; margin: 8px 0 14px }
+.search input { flex: 1; max-width: 320px; min-width: 0; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: inherit }
+.search input:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px }
+.ranks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px }
+.ranks li { display: flex; justify-content: space-between; gap: 8px; background: var(--panel); padding: 6px 10px; border-radius: 5px; font-size: .88rem }
+.kbd { font: 600 .82rem var(--body); background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 6px }
+.faq details { background: var(--panel); border-radius: 6px; padding: 10px 14px; margin-bottom: 8px }
+.faq summary { cursor: pointer; font-weight: 700 }
+.faq summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+footer { margin-top: 48px; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); padding-top: 14px }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr) }
+  nav.toc { position: static; display: flex; flex-wrap: wrap; gap: 6px }
+  nav.toc a { border: 1px solid var(--line); border-radius: 16px; padding: 4px 10px }
+  .form-block { grid-template-columns: minmax(0, 1fr) }
+  header.top h1 { font-size: 1.9rem }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
+</style>
+<div class="wrap">
+<header class="top">
+  <img src="img/logo.png" alt="Project Chakra" width="240">
+  <div>
+    <h1>Project Chakra Wiki</h1>
+    <p>How to get every bloodline, legacy, eye and form, where to level, which boss is next and how PvP works. All numbers come straight from the game.</p>
+  </div>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Contents"><a href="#start">Start here</a><a href="#spins">Spins &amp; luck</a><a href="#bloodlines">Bloodlines</a><a href="#legacies">Legacies</a><a href="#elements">Elements</a><a href="#forms">Eyes &amp; forms</a><a href="#paths">Paths</a><a href="#areas">Areas by level</a><a href="#bosses">Bosses</a><a href="#unlocks">What unlocks when</a><a href="#pvp">PvP, ranked &amp; bounty</a><a href="#codes">Codes &amp; community</a><a href="#controls">Controls</a><a href="#faq">FAQ</a></nav>
+<main>
+
+<section id="start">
+  <h2>Start here</h2>
+  <p class="lead">Your goal: become the strongest shinobi and reach level 250. The first ten minutes:</p>
+  <ol class="steps">
+    <li>Finish the short training on the island. It teaches attacks, block, dash and your first jutsu.</li>
+    <li>Talk to the Hikage in Konoka. From then on the box on the right, <b>Your next step</b>, always says what to do. Follow the glowing line on the ground.</li>
+    <li>Open <span class="kbd">H</span> (menu) &gt; <b>SPINS</b>. You start with 10 free spins each for Bloodline, Legacy and Element.</li>
+    <li>Press <span class="kbd">P</span> and put your stat points into Health, Chakra, Taijutsu, Ninjutsu, Defense or Speed.</li>
+    <li>Do quests. People with a yellow <b>!</b> have a quest, a <b>?</b> means you can hand it in. Quests give much more XP than farming.</li>
+  </ol>
+</section>
+
+<section id="spins">
+  <h2>Spins &amp; luck</h2>
+  <p class="lead">There are three separate spins. Each one has its own chances and its own guarantee counter.</p>
+  <div class="scroll"><table class="rates"><thead><tr><th></th><th><span class="chip r-common">Common</span></th><th><span class="chip r-rare">Rare</span></th><th><span class="chip r-epic">Epic</span></th><th><span class="chip r-mythic">Mythic</span></th><th><span class="chip r-legendary">Legendary</span></th><th><span class="chip r-ultra">Ultra</span></th></tr></thead><tbody><tr><th scope=row>Bloodline</th><td>64.73%</td><td>28%</td><td>6%</td><td>1%</td><td>0.25%</td><td>0.02%</td></tr><tr><th scope=row>Legacy</th><td>60.23%</td><td>32%</td><td>6.5%</td><td>1%</td><td>0.25%</td><td>0.02%</td></tr><tr><th scope=row>Element</th><td>60.23%</td><td>32%</td><td>6.5%</td><td>1%</td><td>0.25%</td><td>0.02%</td></tr></tbody></table></div>
+  <div class="callout" style="margin-top:14px">
+    <b>Guarantee (pity):</b> you always get at least an <b>Epic</b> within 50 spins and a <b>Mythic</b> within 200 spins.
+    A lucky Epic or Mythic does <b>not</b> reset the counter, it keeps counting. The bars in the spin window show how many spins are left.
+  </div>
+  <h3>Where to get more spins</h3>
+  <ul>
+    <li>10 free of each type when you start.</li>
+    <li><b>DAILY</b> in the spin window: daily rewards, including spins.</li>
+    <li>Quest milestones and level ups.</li>
+    <li>Codes (see <a href="#codes">Codes &amp; community</a>) and ranked season rewards.</li>
+    <li>Spin packs in the STORE.</li>
+  </ul>
+  <h3>Good to know</h3>
+  <ul>
+    <li>Closing the spin window does not skip your spin. It keeps rolling and the result shows when you open it again.</li>
+    <li>Rarity colours: Common is black, Rare blue, Epic purple, Mythic red, Legendary gold, Ultra white.</li>
+  </ul>
+  <figure class="shot"><img src="img/spins.jpg" alt="Spin window with the chances on the right" loading="lazy"><figcaption>Menu &gt; SPINS. Chances on the right, guarantee bars below them.</figcaption></figure>
+</section>
+
+<section id="bloodlines">
+  <h2>Bloodlines</h2>
+  <p class="lead">Your family. A passive buff that is always on and grows with your bloodline level. Spin: Menu &gt; SPINS &gt; BLOODLINE.</p>
+  <div class="scroll"><table><thead><tr><th>Bloodline</th><th>Rarity</th><th>Buff</th></tr></thead><tbody><tr><td><b>Otsuki</b></td><td><span class="chip r-ultra">Ultra</span></td><td>+50% Ninjutsu, +20% Chakra, +20% Speed, +5% element damage, −10% Strength</td></tr><tr><td><b>Uchika</b></td><td><span class="chip r-legendary">Legendary</span></td><td>+15% Ninjutsu, +15% Chakra, +30% Fire damage</td></tr><tr><td><b>Senjo</b></td><td><span class="chip r-legendary">Legendary</span></td><td>+20% Ninjutsu, +20% Chakra, +15% Wood damage, faster charging</td></tr><tr><td><b>Uzumari</b></td><td><span class="chip r-legendary">Legendary</span></td><td>+30% Chakra, +15% Health, +10% tailed beast power</td></tr><tr><td><b>Hyoga</b></td><td><span class="chip r-mythic">Mythic</span></td><td>+25% Strength, +10% Chakra, +5% Speed</td></tr><tr><td><b>Kaguro</b></td><td><span class="chip r-mythic">Mythic</span></td><td>+20% Strength, +10% Defense</td></tr><tr><td><b>Chinoika</b></td><td><span class="chip r-mythic">Mythic</span></td><td>+25% Chakra regen, +15% Ninjutsu</td></tr><tr><td><b>Leo Style</b></td><td><span class="chip r-mythic">Mythic</span></td><td>+100% Strength, +50% Speed, +20% Defense, much less Chakra and Ninjutsu</td></tr><tr><td><b>Sarutoki</b></td><td><span class="chip r-epic">Epic</span></td><td>+10% Ninjutsu, +10% Chakra, +5% to five elements</td></tr><tr><td><b>Yuki</b></td><td><span class="chip r-epic">Epic</span></td><td>+15% Ice damage, +10% Water damage, +10% Chakra</td></tr><tr><td><b>Hozako</b></td><td><span class="chip r-epic">Epic</span></td><td>+10% Defense, +10% Health, +15% Water damage</td></tr><tr><td><b>Akimochi</b></td><td><span class="chip r-rare">Rare</span></td><td>+40% Health, +30% Defense</td></tr><tr><td><b>Hatoke</b></td><td><span class="chip r-rare">Rare</span></td><td>+20% Ninjutsu, +10% Chakra, +10% Earth and Lightning damage</td></tr><tr><td><b>Haruna</b></td><td><span class="chip r-rare">Rare</span></td><td>+30% Strength, +30% Chakra, −20% Ninjutsu</td></tr><tr><td><b>Inuzaka</b></td><td><span class="chip r-common">Common</span></td><td>+15% Strength, +15% Speed</td></tr><tr><td><b>Yamanako</b></td><td><span class="chip r-common">Common</span></td><td>+30% Chakra</td></tr><tr><td><b>Aburami</b></td><td><span class="chip r-common">Common</span></td><td>+15% Ninjutsu, +15% Chakra</td></tr><tr><td><b>Naro</b></td><td><span class="chip r-common">Common</span></td><td>+30% Ninjutsu</td></tr><tr><td><b>Clanless</b></td><td><span class="chip r-common">Common</span></td><td>No buff. Never on your first spin.</td></tr></tbody></table></div>
+</section>
+
+<section id="legacies">
+  <h2>Legacies</h2>
+  <p class="lead">A famous ninja's fighting style with its own jutsus. Any bloodline can have any legacy. Some legacies unlock an eye form, shown in gold.</p>
+  <div class="search"><label for="leg-search" class="muted">Find a legacy</label><input id="leg-search" type="search" placeholder="e.g. Itaki" autocomplete="off"></div>
+  <div class="tier"><h4><span class="chip r-ultra">Ultra</span> <span class="muted">7 legacies</span></h4><ul class="leg-grid"><li class="leg" data-name="madaro" style="--rc:#ffffff"><img src="img/leg_Madara.png" alt="" width="112" height="112" loading="lazy"><b>Madaro</b><span class="eye-tag">Sharigan up to Eternal Mangekai</span></li><li class="leg" data-name="hashiramo" style="--rc:#ffffff"><img src="img/leg_Hashirama.png" alt="" width="112" height="112" loading="lazy"><b>Hashiramo</b></li><li class="leg" data-name="hamuro" style="--rc:#ffffff"><img src="img/leg_Hamura.png" alt="" width="112" height="112" loading="lazy"><b>Hamuro</b><span class="eye-tag">Byakuga</span><span class="eye-tag">Tenseigun</span></li><li class="leg" data-name="hagoromo" style="--rc:#ffffff"><img src="img/leg_Hagoromo.png" alt="" width="112" height="112" loading="lazy"><b>Hagoromo</b><span class="eye-tag">Rinnega</span></li><li class="leg" data-name="kaguro" style="--rc:#ffffff"><img src="img/leg_Kaguya.png" alt="" width="112" height="112" loading="lazy"><b>Kaguro</b><span class="eye-tag">Byakuga</span></li><li class="leg" data-name="sasuko" style="--rc:#ffffff"><img src="img/leg_Sasuke.png" alt="" width="112" height="112" loading="lazy"><b>Sasuko</b><span class="eye-tag">Sharigan up to Eternal Mangekai</span></li><li class="leg" data-name="narumo" style="--rc:#ffffff"><img src="img/leg_Naruto.png" alt="" width="112" height="112" loading="lazy"><b>Narumo</b></li></ul></div><div class="tier"><h4><span class="chip r-legendary">Legendary</span> <span class="muted">9 legacies</span></h4><ul class="leg-grid"><li class="leg" data-name="itaki" style="--rc:#ffbe28"><img src="img/leg_Itachi.png" alt="" width="112" height="112" loading="lazy"><b>Itaki</b><span class="eye-tag">Sharigan up to Mangekai</span></li><li class="leg" data-name="shisai" style="--rc:#ffbe28"><img src="img/leg_Shisui.png" alt="" width="112" height="112" loading="lazy"><b>Shisai</b><span class="eye-tag">Sharigan up to Mangekai</span></li><li class="leg" data-name="tobiramo" style="--rc:#ffbe28"><img src="img/leg_Tobirama.png" alt="" width="112" height="112" loading="lazy"><b>Tobiramo</b></li><li class="leg" data-name="kakishi" style="--rc:#ffbe28"><img src="img/leg_Kakashi.png" alt="" width="112" height="112" loading="lazy"><b>Kakishi</b><span class="eye-tag">Sharigan up to Mangekai</span></li><li class="leg" data-name="obiko" style="--rc:#ffbe28"><img src="img/leg_Obito.png" alt="" width="112" height="112" loading="lazy"><b>Obiko</b><span class="eye-tag">Sharigan up to Mangekai</span></li><li class="leg" data-name="nagaro" style="--rc:#ffbe28"><img src="img/leg_Nagato.png" alt="" width="112" height="112" loading="lazy"><b>Nagaro</b><span class="eye-tag">Rinnega</span></li><li class="leg" data-name="gaaro" style="--rc:#ffbe28"><img src="img/leg_Gaara.png" alt="" width="112" height="112" loading="lazy"><b>Gaaro</b></li><li class="leg" data-name="deidaro" style="--rc:#ffbe28"><img src="img/leg_Deidara.png" alt="" width="112" height="112" loading="lazy"><b>Deidaro</b></li><li class="leg" data-name="onaki" style="--rc:#ffbe28"><img src="img/leg_Onoki.png" alt="" width="112" height="112" loading="lazy"><b>Onaki</b></li></ul></div><div class="tier"><h4><span class="chip r-mythic">Mythic</span> <span class="muted">2 legacies</span></h4><ul class="leg-grid"><li class="leg" data-name="tsunabe" style="--rc:#ff3c5a"><img src="img/leg_Tsunade.png" alt="" width="112" height="112" loading="lazy"><b>Tsunabe</b></li><li class="leg" data-name="hiaki" style="--rc:#ff3c5a"><img src="img/leg_Hiashi.png" alt="" width="112" height="112" loading="lazy"><b>Hiaki</b><span class="eye-tag">Byakuga</span></li></ul></div><div class="tier"><h4><span class="chip r-epic">Epic</span> <span class="muted">5 legacies</span></h4><ul class="leg-grid"><li class="leg" data-name="neiji" style="--rc:#aa50ff"><img src="img/leg_Neji.png" alt="" width="112" height="112" loading="lazy"><b>Neiji</b><span class="eye-tag">Byakuga</span></li><li class="leg" data-name="shikamoru" style="--rc:#aa50ff"><img src="img/leg_Shikamaru.png" alt="" width="112" height="112" loading="lazy"><b>Shikamoru</b></li><li class="leg" data-name="kushira" style="--rc:#aa50ff"><img src="img/leg_Kushina.png" alt="" width="112" height="112" loading="lazy"><b>Kushira</b></li><li class="leg" data-name="konai" style="--rc:#aa50ff"><img src="img/leg_Konan.png" alt="" width="112" height="112" loading="lazy"><b>Konai</b></li><li class="leg" data-name="fū" style="--rc:#aa50ff"><img src="img/leg_Fu.png" alt="" width="112" height="112" loading="lazy"><b>Fū</b></li></ul></div><div class="tier"><h4><span class="chip r-rare">Rare</span> <span class="muted">5 legacies</span></h4><ul class="leg-grid"><li class="leg" data-name="fugara" style="--rc:#468cff"><img src="img/leg_Fugaku.png" alt="" width="112" height="112" loading="lazy"><b>Fugara</b><span class="eye-tag">Sharigan up to 3 Tomoe</span></li><li class="leg" data-name="hinami" style="--rc:#468cff"><img src="img/leg_Hinata.png" alt="" width="112" height="112" loading="lazy"><b>Hinami</b><span class="eye-tag">Byakuga</span></li><li class="leg" data-name="shikako" style="--rc:#468cff"><img src="img/leg_Shikaku.png" alt="" width="112" height="112" loading="lazy"><b>Shikako</b></li><li class="leg" data-name="karin" style="--rc:#468cff"><img src="img/leg_Karin.png" alt="" width="112" height="112" loading="lazy"><b>Karin</b></li><li class="leg" data-name="chojo" style="--rc:#468cff"><img src="img/leg_Choji.png" alt="" width="112" height="112" loading="lazy"><b>Chojo</b></li></ul></div><div class="tier"><h4><span class="chip r-common">Common</span> <span class="muted">4 legacies</span></h4><ul class="leg-grid"><li class="leg" data-name="tenko" style="--rc:#16161a"><img src="img/leg_Tenten.png" alt="" width="112" height="112" loading="lazy"><b>Tenko</b></li><li class="leg" data-name="kibo" style="--rc:#16161a"><img src="img/leg_Kiba.png" alt="" width="112" height="112" loading="lazy"><b>Kibo</b></li><li class="leg" data-name="ina" style="--rc:#16161a"><img src="img/leg_Ino.png" alt="" width="112" height="112" loading="lazy"><b>Ina</b></li><li class="leg" data-name="shimo" style="--rc:#16161a"><img src="img/leg_Shino.png" alt="" width="112" height="112" loading="lazy"><b>Shimo</b></li></ul></div>
+</section>
+
+<section id="elements">
+  <h2>Elements</h2>
+  <p class="lead">Your chakra nature. You get the first jutsu of your element for free; buy the others in Menu &gt; JUTSU with Ryo.</p>
+  <div class="callout">No element yet? The story quest <b>Bandit Trouble</b> gives you Fire for free.</div>
+  <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Element</th><th>Rarity</th><th>Free first jutsu</th></tr></thead><tbody><tr><td><b>Fire</b></td><td><span class="chip r-common">Common</span></td><td>Fireball</td></tr><tr><td><b>Water</b></td><td><span class="chip r-common">Common</span></td><td>Water Bullets</td></tr><tr><td><b>Earth</b></td><td><span class="chip r-common">Common</span></td><td>Earth Wall</td></tr><tr><td><b>Wind</b></td><td><span class="chip r-rare">Rare</span></td><td>Wind Blade</td></tr><tr><td><b>Lightning</b></td><td><span class="chip r-rare">Rare</span></td><td>Lightning Hound</td></tr><tr><td><b>Ice</b></td><td><span class="chip r-epic">Epic</span></td><td>Crystal Ice Mirrors</td></tr><tr><td><b>Lava</b></td><td><span class="chip r-epic">Epic</span></td><td>Lava Globs</td></tr><tr><td><b>Boil</b></td><td><span class="chip r-epic">Epic</span></td><td>Boiling Mist</td></tr><tr><td><b>Sand</b></td><td><span class="chip r-epic">Epic</span></td><td>Sand Shuriken</td></tr><tr><td><b>Storm</b></td><td><span class="chip r-mythic">Mythic</span></td><td>Storm Laser</td></tr><tr><td><b>Magnet</b></td><td><span class="chip r-mythic">Mythic</span></td><td>Iron Sand</td></tr><tr><td><b>Scorch</b></td><td><span class="chip r-mythic">Mythic</span></td><td>Scorch Orbs</td></tr><tr><td><b>Wood</b></td><td><span class="chip r-legendary">Legendary</span></td><td>Wood Spikes</td></tr><tr><td><b>Explosion</b></td><td><span class="chip r-legendary">Legendary</span></td><td>Exploding Clay</td></tr><tr><td><b>Dust</b></td><td><span class="chip r-ultra">Ultra</span></td><td>Dust Release</td></tr></tbody></table></div>
+</section>
+
+<section id="forms">
+  <h2>Eyes &amp; forms</h2>
+  <p class="lead">Press <span class="kbd">G</span> to use your form (controller: hold X / Square). Menu &gt; PATH &amp; FORMS always shows what your next stage needs and who gives the quest.</p>
+
+  <div class="form-block">
+    <div>
+      <h3>Sharigan</h3>
+      <ol>
+        <li>Spin an eye legacy: <b>Fugara, Sasuko, Obiko, Itaki, Shisai, Madaro or Kakishi</b>.</li>
+        <li><b>1 Tomoe</b> (Lv 20): quest "Awaken the Sharigan" from the <b>Uchika Clan Head</b>. Defeat 40 enemies.</li>
+        <li><b>2 Tomoe</b> (Lv 40): quest "Second Tomoe". 200 enemies, Zabuzo ×3, Dosa Kinuto ×2.</li>
+        <li><b>3 Tomoe</b> (Lv 65): quest "Third Tomoe". 500 enemies, Orochimon ×3, Kakuzo ×1.</li>
+        <li><b>Mangekai</b> (Lv 100): quest "Mangekai Trial". 2,500 enemies, Hako ×3, Zabuzo Momoki ×3 and charge 1,200 chakra. Not for Fugara (his eyes stop at 3 Tomoe).</li>
+        <li><b>Eternal Mangekai</b> (Lv 150): Sasuko and Madaro only. Opens by level.</li>
+      </ol>
+    </div>
+    <div class="eyes"><figure class="eye"><img src="img/eye_Sharigan1.png" alt="" width="64" height="64"><figcaption>1 Tomoe</figcaption></figure><figure class="eye"><img src="img/eye_Sharigan2.png" alt="" width="64" height="64"><figcaption>2 Tomoe</figcaption></figure><figure class="eye"><img src="img/eye_Sharigan3.png" alt="" width="64" height="64"><figcaption>3 Tomoe</figcaption></figure><figure class="eye"><img src="img/eye_Mangekai.png" alt="" width="64" height="64"><figcaption>Mangekai</figcaption></figure><figure class="eye"><img src="img/eye_Eternal.png" alt="" width="64" height="64"><figcaption>Eternal</figcaption></figure></div>
+  </div>
+
+  <div class="form-block">
+    <div>
+      <h3>Byakuga</h3>
+      <ol>
+        <li>Spin a Byakuga legacy: <b>Hinami, Neiji, Hiaki, Hamuro or Kaguro</b>.</li>
+        <li>From Lv 10: quest "Awaken the Byakuga" from the <b>Hyoga Clan Head</b>.</li>
+      </ol>
+    </div>
+    <div class="eyes"><figure class="eye"><img src="img/eye_Byakuga.png" alt="" width="64" height="64"><figcaption>Byakuga</figcaption></figure></div>
+  </div>
+
+  <div class="form-block">
+    <div>
+      <h3>Tenseigun &amp; Rinnega</h3>
+      <ol>
+        <li><b>Tenseigun</b>: spin <b>Hamuro</b> (Ultra) and reach Lv 120. No quest needed.</li>
+        <li><b>Rinnega</b>: spin <b>Hagoromo</b> or <b>Nagaro</b> and reach Lv 100. No quest needed.</li>
+      </ol>
+    </div>
+    <div class="eyes"><figure class="eye"><img src="img/eye_Tenseigun.png" alt="" width="64" height="64"><figcaption>Tenseigun</figcaption></figure><figure class="eye"><img src="img/eye_Rinnega.png" alt="" width="64" height="64"><figcaption>Rinnega</figcaption></figure></div>
+  </div>
+
+  <div class="form-block">
+    <div>
+      <h3>Sage Mode</h3>
+      <ol>
+        <li>Choose the <b>Sage</b> path (from Lv 50, Menu &gt; PATH &amp; FORMS).</li>
+        <li>Reach path level 10, then do "Sage Training" from the <b>Toad Sage</b>.</li>
+      </ol>
+    </div>
+    <div class="eyes"><figure class="eye"><img src="img/eye_Sage.png" alt="" width="64" height="64"><figcaption>Sage Mode</figcaption></figure></div>
+  </div>
+
+  <div class="form-block">
+    <div>
+      <h3>Curse Mark</h3>
+      <ol>
+        <li>Choose the <b>Akatsume</b> path (from Lv 50).</li>
+        <li>Path level 10: quest "The Curse Mark" from the <b>Hideout Guardian</b>.</li>
+        <li>Stage 2 opens at path level 30.</li>
+      </ol>
+    </div>
+    <div class="eyes"><figure class="eye"><img src="img/eye_CurseMark.png" alt="" width="64" height="64"><figcaption>Curse Mark</figcaption></figure></div>
+  </div>
+
+  <div class="form-block">
+    <div>
+      <h3>Eight Gates</h3>
+      <ol>
+        <li>For everyone, no spin needed. Gates open with your level: 10, 20, 30, 45, 60, 80, 110 and 150.</li>
+        <li>Each gate gives more strength and speed but drains your health. The Taijutsu path makes the gates 1.5× stronger.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="form-block">
+    <div>
+      <h3>Jinchuko (tailed beast)</h3>
+      <ol>
+        <li>Defeat a tailed beast boss (Lv 60 to 102, see <a href="#bosses">Bosses</a>). It can drop its beast.</li>
+        <li>Feed it Beast Chakra for more tails. The last stage is Baryon Mode.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="form-pics">
+    <figure class="formpic"><img src="img/form_s1.jpg" alt="Sharigan 1" loading="lazy"><figcaption>Sharigan 1</figcaption></figure><figure class="formpic"><img src="img/form_s3.jpg" alt="Sharigan 3" loading="lazy"><figcaption>Sharigan 3</figcaption></figure><figure class="formpic"><img src="img/form_s4.jpg" alt="Mangekai" loading="lazy"><figcaption>Mangekai</figcaption></figure><figure class="formpic"><img src="img/form_s5.jpg" alt="Eternal Mangekai" loading="lazy"><figcaption>Eternal Mangekai</figcaption></figure>
+    <figure class="formpic"><img src="img/form_byakuga.jpg" alt="Byakuga" loading="lazy"><figcaption>Byakuga</figcaption></figure><figure class="formpic"><img src="img/form_sage.jpg" alt="Sage Mode" loading="lazy"><figcaption>Sage Mode</figcaption></figure><figure class="formpic"><img src="img/form_curse2.jpg" alt="Curse Mark 2" loading="lazy"><figcaption>Curse Mark 2</figcaption></figure><figure class="formpic"><img src="img/form_gates3.jpg" alt="8 Gates" loading="lazy"><figcaption>8 Gates</figcaption></figure>
+  </div>
+</section>
+
+<section id="paths">
+  <h2>Paths</h2>
+  <p class="lead">From level 30 you choose a path in Menu &gt; PATH &amp; FORMS. Path XP comes with your normal XP (path levels up to 50). The first choice is free, switching costs 50,000 Ryo.</p>
+  <div class="scroll"><table><thead><tr><th>Path</th><th>Opens</th><th>What it does</th></tr></thead><tbody>
+    <tr><td><b>Taijutsu</b></td><td class="num">Lv 30</td><td>Close combat master. Much stronger fists and weapons, 8 Gates 1.5× stronger.</td></tr>
+    <tr><td><b>Medical</b></td><td class="num">Lv 30</td><td>Healer and support. Heals the party, fights with chakra scalpels.</td></tr>
+    <tr><td><b>Sage</b></td><td class="num">Lv 50</td><td>Nature energy. Unlocks Sage Mode and sage arts.</td></tr>
+    <tr><td><b>Akatsume</b></td><td class="num">Lv 50</td><td>Missing-nin. Aggressive PvP style, more bounty from kills, the Curse Mark.</td></tr>
+    <tr><td><b>Hikage</b></td><td class="num">Lv 75</td><td>Balanced. Stronger ninjutsu and chakra. Hunting wanted criminals pays extra Ryo.</td></tr>
+  </tbody></table></div>
+  <p class="muted">Every path has five ranks. Rank 4 needs an oath quest; the next step box tells you who to talk to.</p>
+</section>
+
+<section id="areas">
+  <h2>Areas by level</h2>
+  <p class="lead">The map (<span class="kbd">M</span>) shows a RECOMMENDED place for your level. Riding and flying (travel key) open at Lv 10.</p>
+  <div class="scroll"><table><thead><tr><th>From</th><th>Area</th><th>Note</th></tr></thead><tbody><tr><td class="num">Lv 1</td><td><b>Konoka</b></td><td class="muted">Home village. Academy, teachers, shops, spins, the leaderboards at the spawn.</td></tr><tr><td class="num">Lv 1</td><td><b>AFK Island</b></td><td class="muted">Main menu &gt; AFK WORLD. Stand still and get a reward every 2 minutes.</td></tr><tr><td class="num">Lv 10</td><td><b>Ranked Arena</b></td><td class="muted">1 vs 1 ranked matches and Ryo duels.</td></tr><tr><td class="num">Lv 15</td><td><b>Land of Waves</b></td><td class="muted"></td></tr><tr><td class="num">Lv 25</td><td><b>Forest of Death</b></td><td class="muted"></td></tr><tr><td class="num">Lv 25</td><td><b>Chunin Exam</b></td><td class="muted">Exam gate travel point. Pass it to become Chunin.</td></tr><tr><td class="num">Lv 80</td><td><b>War Front</b></td><td class="muted"></td></tr><tr><td class="num">Lv 95</td><td><b>Valley of the End</b></td><td class="muted"></td></tr><tr><td class="num">Lv 100</td><td><b>Sunagakure</b></td><td class="muted"></td></tr><tr><td class="num">Lv 150</td><td><b>Uchika Valley</b></td><td class="muted"></td></tr><tr><td class="num">Lv 235</td><td><b>Six Paths Sanctuary</b></td><td class="muted">The last area before max level 250.</td></tr></tbody></table></div>
+</section>
+
+<section id="bosses">
+  <h2>Bosses</h2>
+  <p class="lead">Bosses drop Ryo, XP, items and chests. Three bosses only come out at night. Big bosses get a bar at the top of the screen.</p>
+  <div class="search"><label for="boss-search" class="muted">Find a boss</label><input id="boss-search" type="search" placeholder="e.g. Payne" autocomplete="off"></div>
+  <ul class="boss-list"><li class="boss" data-name="kibo inuzaka"><img src="img/boss_Kiba.png" alt="" width="48" height="48" loading="lazy"><span>Kibo Inuzaka</span><span class="num">Lv 12</span></li><li class="boss" data-name="zabuzo, demon of the mist"><img src="img/boss_Zabuza.png" alt="" width="48" height="48" loading="lazy"><span>Zabuzo, Demon of the Mist</span><span class="num">Lv 20</span></li><li class="boss" data-name="shimo aburami"><img src="img/boss_Shino.png" alt="" width="48" height="48" loading="lazy"><span>Shimo Aburami</span><span class="num">Lv 20</span></li><li class="boss" data-name="tora"><img src="img/boss_Tora.png" alt="" width="48" height="48" loading="lazy"><span>Tora</span><span class="num">Lv 30</span></li><li class="boss" data-name="zako abumi"><img src="img/boss_ZakuAbumi.png" alt="" width="48" height="48" loading="lazy"><span>Zako Abumi</span><span class="num">Lv 35</span></li><li class="boss" data-name="dosa kinuto"><img src="img/boss_DosuKinuta.png" alt="" width="48" height="48" loading="lazy"><span>Dosa Kinuto</span><span class="num">Lv 35</span></li><li class="boss" data-name="kin tsuchi"><img src="img/boss_KinTsuchi.png" alt="" width="48" height="48" loading="lazy"><span>Kin Tsuchi</span><span class="num">Lv 35</span></li><li class="boss" data-name="orochimon"><img src="img/boss_Orochimaru.png" alt="" width="48" height="48" loading="lazy"><span>Orochimon</span><span class="num">Lv 45</span></li><li class="boss" data-name="shikamoru naro"><img src="img/boss_ShikamaruNara.png" alt="" width="48" height="48" loading="lazy"><span>Shikamoru Naro</span><span class="num">Lv 45</span></li><li class="boss" data-name="masked anbo hunter (night)"><img src="img/boss_NightAnbu.png" alt="" width="48" height="48" loading="lazy"><span>Masked Anbo Hunter (night)</span><span class="num">Lv 45</span></li><li class="boss" data-name="neiji hyoga"><img src="img/boss_NejiHyuga.png" alt="" width="48" height="48" loading="lazy"><span>Neiji Hyoga</span><span class="num">Lv 55</span></li><li class="boss" data-name="hidon, the immortal"><img src="img/boss_Hidan.png" alt="" width="48" height="48" loading="lazy"><span>Hidon, the Immortal</span><span class="num">Lv 65</span></li><li class="boss" data-name="kakuzo, earth grudge"><img src="img/boss_Kakuzu.png" alt="" width="48" height="48" loading="lazy"><span>Kakuzo, Earth Grudge</span><span class="num">Lv 65</span></li><li class="boss" data-name="hako"><img src="img/boss_Haku.png" alt="" width="48" height="48" loading="lazy"><span>Hako</span><span class="num">Lv 70</span></li><li class="boss" data-name="zabuzo momoki"><img src="img/boss_ZabuzaMomochi.png" alt="" width="48" height="48" loading="lazy"><span>Zabuzo Momoki</span><span class="num">Lv 80</span></li><li class="boss" data-name="rock leo"><img src="img/boss_RockLee.png" alt="" width="48" height="48" loading="lazy"><span>Rock Leo</span><span class="num">Lv 90</span></li><li class="boss" data-name="nine-tails"><img src="img/boss_Kurama.png" alt="" width="48" height="48" loading="lazy"><span>Nine-Tails</span><span class="num">Lv 110</span></li><li class="boss" data-name="gaaro"><img src="img/boss_Gaara.png" alt="" width="48" height="48" loading="lazy"><span>Gaaro</span><span class="num">Lv 115</span></li><li class="boss" data-name="deidaro"><img src="img/boss_Deidara.png" alt="" width="48" height="48" loading="lazy"><span>Deidaro</span><span class="num">Lv 140</span></li><li class="boss" data-name="kisaru, tailless beast"><img src="img/boss_Kisame.png" alt="" width="48" height="48" loading="lazy"><span>Kisaru, Tailless Beast</span><span class="num">Lv 140</span></li><li class="boss" data-name="root assassin (night)"><img src="img/boss_NightRoot.png" alt="" width="48" height="48" loading="lazy"><span>Root Assassin (night)</span><span class="num">Lv 140</span></li><li class="boss" data-name="sakan"><img src="img/boss_Sakon.png" alt="" width="48" height="48" loading="lazy"><span>Sakan</span><span class="num">Lv 150</span></li><li class="boss" data-name="jirobu"><img src="img/boss_Jirobo.png" alt="" width="48" height="48" loading="lazy"><span>Jirobu</span><span class="num">Lv 150</span></li><li class="boss" data-name="kidomoru"><img src="img/boss_Kidomaru.png" alt="" width="48" height="48" loading="lazy"><span>Kidomoru</span><span class="num">Lv 150</span></li><li class="boss" data-name="tayuko"><img src="img/boss_Tayuya.png" alt="" width="48" height="48" loading="lazy"><span>Tayuko</span><span class="num">Lv 150</span></li><li class="boss" data-name="kimimaru"><img src="img/boss_Kimimaro.png" alt="" width="48" height="48" loading="lazy"><span>Kimimaru</span><span class="num">Lv 165</span></li><li class="boss" data-name="itaki uchika"><img src="img/boss_Itachi.png" alt="" width="48" height="48" loading="lazy"><span>Itaki Uchika</span><span class="num">Lv 170</span></li><li class="boss" data-name="payne gakido"><img src="img/boss_PainGakido.png" alt="" width="48" height="48" loading="lazy"><span>Payne Gakido</span><span class="num">Lv 185</span></li><li class="boss" data-name="payne, six paths"><img src="img/boss_Pain.png" alt="" width="48" height="48" loading="lazy"><span>Payne, Six Paths</span><span class="num">Lv 200</span></li><li class="boss" data-name="shadow of the moon (night)"><img src="img/boss_NightShadow.png" alt="" width="48" height="48" loading="lazy"><span>Shadow of the Moon (night)</span><span class="num">Lv 200</span></li><li class="boss" data-name="reanimated zabuzo"><img src="img/boss_ReanimatedZabuza.png" alt="" width="48" height="48" loading="lazy"><span>Reanimated Zabuzo</span><span class="num">Lv 210</span></li><li class="boss" data-name="mangetsu hozako"><img src="img/boss_MangetsuHozuki.png" alt="" width="48" height="48" loading="lazy"><span>Mangetsu Hozako</span><span class="num">Lv 210</span></li><li class="boss" data-name="kushimaro kuriarari"><img src="img/boss_KushimaruKuriarare.png" alt="" width="48" height="48" loading="lazy"><span>Kushimaro Kuriarari</span><span class="num">Lv 210</span></li><li class="boss" data-name="onaki, third tsuchakage"><img src="img/boss_Onoki.png" alt="" width="48" height="48" loading="lazy"><span>Onaki, Third Tsuchakage</span><span class="num">Lv 215</span></li><li class="boss" data-name="mighty gai"><img src="img/boss_MightGuy.png" alt="" width="48" height="48" loading="lazy"><span>Mighty Gai</span><span class="num">Lv 220</span></li><li class="boss" data-name="kakishi dms"><img src="img/boss_KakashiDMS.png" alt="" width="48" height="48" loading="lazy"><span>Kakishi DMS</span><span class="num">Lv 220</span></li><li class="boss" data-name="madaro uchika"><img src="img/boss_Madara.png" alt="" width="48" height="48" loading="lazy"><span>Madaro Uchika</span><span class="num">Lv 230</span></li><li class="boss" data-name="gedo mazu"><img src="img/boss_GedoMazo.png" alt="" width="48" height="48" loading="lazy"><span>Gedo Mazu</span><span class="num">Lv 235</span></li><li class="boss" data-name="obiko six paths"><img src="img/boss_ObitoSixPaths.png" alt="" width="48" height="48" loading="lazy"><span>Obiko Six Paths</span><span class="num">Lv 242</span></li><li class="boss" data-name="madaro six paths"><img src="img/boss_MadaraSixPaths.png" alt="" width="48" height="48" loading="lazy"><span>Madaro Six Paths</span><span class="num">Lv 242</span></li><li class="boss" data-name="kaguro, rabbit goddess"><img src="img/boss_Kaguya.png" alt="" width="48" height="48" loading="lazy"><span>Kaguro, Rabbit Goddess</span><span class="num">Lv 250</span></li></ul>
+  <div class="two" style="margin-top:22px">
+    <div>
+      <h3>Tailed beasts</h3>
+      <div class="scroll"><table><thead><tr><th>Tails</th><th>Beast</th><th>Level</th></tr></thead><tbody><tr><td class="num">1</td><td><b>Shukako, the One-Tail</b></td><td class="num">Lv 60</td></tr><tr><td class="num">2</td><td><b>Matatabo, the Two-Tails</b></td><td class="num">Lv 66</td></tr><tr><td class="num">3</td><td><b>Isobo, the Three-Tails</b></td><td class="num">Lv 72</td></tr><tr><td class="num">4</td><td><b>Son Gokun, the Four-Tails</b></td><td class="num">Lv 78</td></tr><tr><td class="num">5</td><td><b>Kokuu, the Five-Tails</b></td><td class="num">Lv 84</td></tr><tr><td class="num">6</td><td><b>Saikan, the Six-Tails</b></td><td class="num">Lv 90</td></tr><tr><td class="num">7</td><td><b>Chomai, the Seven-Tails</b></td><td class="num">Lv 96</td></tr><tr><td class="num">8</td><td><b>Gyuko, the Eight-Tails</b></td><td class="num">Lv 102</td></tr></tbody></table></div>
+      <p class="muted">Each one can drop its beast for the Jinchuko form.</p>
+    </div>
+    <div>
+      <h3>Raid</h3>
+      <p><b>Gedo Mazu Raid</b> from Lv 120. Make a party (Menu &gt; PARTY) and start it together.</p>
+      <h3>Nine-Tails attack</h3>
+      <p>On weekends the Nine-Tails attacks Konoka every 30 minutes. Everyone nearby can join.</p>
+    </div>
+  </div>
+</section>
+
+<section id="unlocks">
+  <h2>What unlocks when</h2>
+  <div class="scroll"><table><thead><tr><th>Level</th><th>Unlock</th></tr></thead><tbody>
+    <tr><td class="num">1</td><td>Bloodline, Legacy and Element spins, basic jutsus</td></tr>
+    <tr><td class="num">10</td><td>Riding and flying, ranked PvP, Byakuga quest, Eight Gates gate 1</td></tr>
+    <tr><td class="num">20</td><td>Sharigan 1 Tomoe quest. You can now be hunted for bounty.</td></tr>
+    <tr><td class="num">25</td><td>Chunin Exam at the exam gate</td></tr>
+    <tr><td class="num">30</td><td>Paths: Taijutsu and Medical</td></tr>
+    <tr><td class="num">40</td><td>Sharigan 2 Tomoe quest</td></tr>
+    <tr><td class="num">50</td><td>Paths: Sage and Akatsume</td></tr>
+    <tr><td class="num">60</td><td>First tailed beast (Shukako, far west)</td></tr>
+    <tr><td class="num">65</td><td>Sharigan 3 Tomoe quest</td></tr>
+    <tr><td class="num">75</td><td>Path: Hikage</td></tr>
+    <tr><td class="num">80</td><td>Jonin Exam from the Hikage</td></tr>
+    <tr><td class="num">100</td><td>Mangekai Trial, Rinnega (Hagoromo, Nagaro)</td></tr>
+    <tr><td class="num">120</td><td>Gedo Mazu Raid, Tenseigun (Hamuro)</td></tr>
+    <tr><td class="num">150</td><td>Eternal Mangekai, Eight Gates gate 8</td></tr>
+    <tr><td class="num">200</td><td>Kage Exam</td></tr>
+    <tr><td class="num">250</td><td>Max level</td></tr>
+  </tbody></table></div>
+</section>
+
+<section id="pvp">
+  <h2>PvP, ranked &amp; bounty</h2>
+  <div class="two">
+    <div>
+      <h3>Ranked (from Lv 10)</h3>
+      <ul>
+        <li>1 vs 1 in the Ranked Arena. Everyone starts at 1,000 ELO.</li>
+        <li>2 minutes per match. Time up: the higher health % wins.</li>
+        <li>No pills, ramen or bombs in ranked.</li>
+        <li>400 Ryo per win. Seasons last 6 weeks; your best rank pays Ryo and spins at the end.</li>
+        <li>Duels: challenge a player with a Ryo stake (0 to 50,000). The winner takes the pot.</li>
+      </ul>
+      <ul class="ranks"><li><b>Genin III</b><span class="num">0+</span></li><li><b>Genin II</b><span class="num">1050+</span></li><li><b>Genin I</b><span class="num">1100+</span></li><li><b>Chūnin III</b><span class="num">1150+</span></li><li><b>Chūnin II</b><span class="num">1200+</span></li><li><b>Chūnin I</b><span class="num">1250+</span></li><li><b>Jōnin III</b><span class="num">1300+</span></li><li><b>Jōnin II</b><span class="num">1350+</span></li><li><b>Jōnin I</b><span class="num">1400+</span></li><li><b>ANBO III</b><span class="num">1450+</span></li><li><b>ANBO II</b><span class="num">1500+</span></li><li><b>ANBO I</b><span class="num">1550+</span></li><li><b>Kage</b><span class="num">1650+</span></li></ul>
+    </div>
+    <div>
+      <h3>Bounty (Bingo Book)</h3>
+      <ul>
+        <li>Defeating real players in the open world gives bounty and Ryo. The bigger their bounty, the more you get.</li>
+        <li>Ranks: D (100), C (500), B (1,500), A (4,000), S (10,000). Your rank and bounty sit at the top right.</li>
+        <li>Being defeated by a player costs 25% of your bounty.</li>
+        <li><b>Most Wanted:</b> the highest bounty on the server (500+) is marked red on the map and above their head. Take them down for +1,000 Ryo.</li>
+        <li>Players below Lv 20, and players 40+ levels below you, give no bounty. Safe zones and duels/ranked never count.</li>
+        <li>Top 10 bounties: the "Most wanted" board at the spawn.</li>
+      </ul>
+    </div>
+  </div>
+  <figure class="shot"><img src="img/bounty_hud.jpg" alt="Bounty shown at the top right next to the minimap" loading="lazy"><figcaption>Your bounty at the top right. The red strip means you are the server's Most Wanted.</figcaption></figure>
+  <figure class="shot"><img src="img/boards.jpg" alt="Four leaderboards at the spawn" loading="lazy"><figcaption>Leaderboards at the Konoka spawn: Most wanted, Fastest Chunin Exam, Most bosses defeated, Highest level.</figcaption></figure>
+</section>
+
+<section id="codes">
+  <h2>Codes &amp; community</h2>
+  <ol class="steps">
+    <li>Join the game's Roblox community. Redeeming a code asks you to join if you have not yet.</li>
+    <li>Open Menu (<span class="kbd">H</span>) &gt; REWARDS &gt; CODES, type the code and press REDEEM.</li>
+    <li>New codes come with updates and when the community reaches like and member goals. Check the Discord.</li>
+  </ol>
+  <p class="muted">Members also get a one-time bonus of 5,000 Ryo and extra spins.</p>
+</section>
+
+<section id="controls">
+  <h2>Controls</h2>
+  <div class="two">
+    <div><h3>PC</h3><ul>
+      <li>Move <span class="kbd">WASD</span>, jump <span class="kbd">Space</span>, sprint <span class="kbd">Shift</span></li>
+      <li>Attack left click, heavy right click, block <span class="kbd">F</span>, dash <span class="kbd">Q</span></li>
+      <li>Jutsus <span class="kbd">Z X C V B N</span>, form <span class="kbd">G</span></li>
+      <li>Charge chakra <span class="kbd">R</span>, chakra jump <span class="kbd">T</span>, ride/fly <span class="kbd">Y</span></li>
+      <li>Map <span class="kbd">M</span>, menu <span class="kbd">H</span>, stat points <span class="kbd">P</span>, emotes <span class="kbd">J</span></li>
+      <li>Quick items <span class="kbd">1 2 3</span>, weapon in hand / away <span class="kbd">4</span>, target lock middle mouse or <span class="kbd">L</span></li>
+    </ul></div>
+    <div><h3>Controller</h3><ul>
+      <li>Attack R2, block L2, dash B, heavy tap X</li>
+      <li>Form: hold X (PlayStation: hold Square)</li>
+      <li>Jutsus: D-pad, tap R1 and tap L1. Travel: hold L1. Weapon in hand / away: hold R1</li>
+      <li>Chakra jump: tap Y, charge chakra: hold Y, sprint: click L3, target lock: click R3</li>
+      <li>Quick items: hold R3 (slot 1), hold L3 (slot 2)</li>
+      <li>Menu: Select / View, B closes it</li>
+    </ul></div>
+    <div><h3>Phone</h3><ul>
+      <li>Stick on the left, big jump button on the right.</li>
+      <li>HIT attacks. Around it: heavy, dash, block, sprint, chakra, travel.</li>
+      <li>Jutsus are the square slots at the bottom. Menu button at the top.</li>
+      <li>Menu &gt; EDIT HUD moves and resizes every button.</li>
+    </ul></div>
+  </div>
+  <p class="muted">Jutsu bar: in Menu &gt; JUTSU drag a jutsu onto a slot, drag two slots to swap them, drag one out to clear it.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+  <details><summary>How do I get the Sharigan?</summary><p>Spin one of the seven eye legacies (Fugara, Sasuko, Obiko, Itaki, Shisai, Madaro, Kakishi), reach Lv 20 and do "Awaken the Sharigan" from the Uchika Clan Head. See <a href="#forms">Eyes &amp; forms</a> for every stage.</p></details>
+  <details><summary>I have Uchika bloodline, why no Sharigan?</summary><p>Eyes come from the <b>legacy</b>, not the bloodline. Uchika gives fire damage and chakra; the Sharigan needs one of the eye legacies.</p></details>
+  <details><summary>How do I get the Byakuga?</summary><p>Spin Hinami, Neiji, Hiaki, Hamuro or Kaguro, then from Lv 10 do the quest from the Hyoga Clan Head.</p></details>
+  <details><summary>Where do I level from 13 to 25?</summary><p>Follow the story quests (Your next step) into the Land of Waves from Lv 15, then the Forest of Death and the Chunin Exam at Lv 25. Quests give far more XP than farming one camp. Levels 13 to 22 need a quarter less XP than before, and only one enemy of a group attacks you at a time.</p></details>
+  <details><summary>Does a good pull reset my guarantee?</summary><p>No. Only the guarantee itself resets its counter. A lucky Epic keeps your Mythic counter going.</p></details>
+  <details><summary>How do I use a form on console?</summary><p>Hold X (PlayStation: hold Square).</p></details>
+</section>
+
+</main>
+</div>
+<footer>Made by the Project Chakra team. Numbers from the game files of 1 December 2026. Some features in this guide may arrive with the next update.</footer>
+</div>
+<script>
+function hookFilter(inputId, selector) {
+  var input = document.getElementById(inputId);
+  if (!input) return;
+  input.addEventListener('input', function () {
+    var q = input.value.trim().toLowerCase();
+    document.querySelectorAll(selector).forEach(function (el) {
+      el.hidden = q !== '' && el.getAttribute('data-name').indexOf(q) === -1;
+    });
+  });
+}
+hookFilter('leg-search', '.leg');
+hookFilter('boss-search', '.boss');
+</script>
+</body>
+</html>
